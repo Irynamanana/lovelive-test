@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personality Test · Iryna Tykhonova</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F4EF;--surface:#fff;--text:#1A1714;--muted:#7A7268;
+  --border:#E2DDD6;--accent:#7B6FAA;--radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6}
+
+/* ═══ LANDING ═══ */
+.landing{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:3rem 2rem;position:relative;overflow:hidden;text-align:center;
+}
+.landing::before{
+  content:'';position:absolute;top:-160px;right:-160px;
+  width:560px;height:560px;border-radius:50%;
+  background:radial-gradient(circle,rgba(123,111,170,.10) 0%,transparent 70%);
+  pointer-events:none;
+}
+.landing::after{
+  content:'';position:absolute;bottom:-140px;left:-140px;
+  width:460px;height:460px;border-radius:50%;
+  background:radial-gradient(circle,rgba(61,139,111,.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+/* language dropdown at top of landing */
+.ls-lang-wrap{
+  position:absolute;top:1.5rem;right:2rem;
+  display:flex;align-items:center;gap:10px;
+  z-index:10;
+}
+.ls-lang-select{
+  padding:7px 32px 7px 14px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  background:var(--surface);
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;
+  color:var(--text);
+  cursor:pointer;
+  outline:none;
+  appearance:none;
+  -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237A7268' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 12px center;
+  transition:border-color .2s;
+}
+.ls-lang-select:hover,.ls-lang-select:focus{border-color:var(--accent)}
+
+.ls-author{font-size:11px;font-weight:400;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;margin-bottom:2.5rem}
+.ls-title{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,7vw,70px);font-weight:300;line-height:1.08;margin-bottom:1.4rem;letter-spacing:-.01em}
+.ls-title em{font-style:italic;color:var(--accent)}
+.ls-desc{max-width:500px;margin:0 auto .9rem;font-size:15px;color:var(--text);line-height:1.72;font-weight:300}
+.ls-sub{max-width:450px;margin:0 auto 2.5rem;font-size:14px;color:var(--muted);line-height:1.65;font-weight:300;font-style:italic}
+.ls-time{
+  display:inline-flex;align-items:center;gap:7px;font-size:13px;
+  color:var(--muted);border:1px solid var(--border);border-radius:20px;
+  padding:5px 17px;margin-bottom:2.5rem;background:var(--surface);
+}
+.ls-time svg{width:13px;height:13px;opacity:.55;flex-shrink:0}
+.ls-start{
+  padding:15px 48px;border-radius:var(--radius);
+  border:none;background:var(--accent);color:#fff;
+  font-size:15px;font-family:'DM Sans',sans-serif;font-weight:500;
+  cursor:pointer;transition:opacity .2s,transform .15s;letter-spacing:.02em;
+}
+.ls-start:hover{opacity:.86;transform:translateY(-1px)}
+
+/* ═══ HEADER ═══ */
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.9rem 2rem;border-bottom:1px solid var(--border);
+  background:var(--surface);position:sticky;top:0;z-index:100;
+}
+.hdr-brand{font-size:13px;color:var(--muted);font-weight:400;letter-spacing:.02em}
+.hdr-brand strong{color:var(--text);font-weight:500}
+.hdr-lang-select{
+  padding:5px 30px 5px 12px;border:1px solid var(--border);border-radius:20px;
+  background:var(--surface);font-family:'DM Sans',sans-serif;font-size:12px;
+  color:var(--muted);cursor:pointer;outline:none;appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237A7268' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;
+  transition:border-color .2s;
+}
+.hdr-lang-select:hover,.hdr-lang-select:focus{border-color:var(--accent);color:var(--accent)}
+
+/* ═══ PROGRESS ═══ */
+.prog-wrap{height:3px;background:var(--border);position:sticky;top:55px;z-index:99}
+.prog-fill{height:3px;background:var(--accent);transition:width .38s ease;width:0%}
+
+/* ═══ TEST ═══ */
+.test-screen{display:none;min-height:100vh}
+.test-main{max-width:700px;margin:0 auto;padding:3rem 2rem 6rem}
+.blk-hdr{margin-bottom:2rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)}
+.blk-meta{font-size:12px;color:var(--muted);letter-spacing:.04em;margin-bottom:.35rem}
+.blk-title{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,4vw,38px);font-weight:300;line-height:1.18}
+.q-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.35rem 1.5rem;margin-bottom:.85rem;transition:border-color .2s}
+.q-card.answered{border-color:var(--accent)}
+.q-num{font-size:10px;color:var(--muted);letter-spacing:.1em;margin-bottom:.45rem}
+.q-text{font-size:15px;line-height:1.55;margin-bottom:1.1rem;color:var(--text)}
+.scale-wrap{display:flex;gap:7px}
+.scale-btn{flex:1;height:40px;border-radius:8px;border:1px solid var(--border);background:var(--bg);cursor:pointer;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--muted);transition:all .16s}
+.scale-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--surface)}
+.scale-btn.sel{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:500}
+.scale-labels{display:flex;justify-content:space-between;margin-top:5px;font-size:10px;color:var(--muted);padding:0 1px}
+.nav-wrap{display:flex;justify-content:space-between;align-items:center;margin-top:2.25rem;padding-top:1.75rem;border-top:1px solid var(--border)}
+.nav-btn{padding:11px 26px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);cursor:pointer;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);transition:all .18s}
+.nav-btn:hover:not(:disabled){border-color:var(--text)}
+.nav-btn:disabled{opacity:.3;cursor:not-allowed}
+.nav-btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+.nav-btn.primary:hover:not(:disabled){opacity:.82}
+.nav-pg{font-size:12px;color:var(--muted)}
+
+/* ═══ RESULTS ═══ */
+.results-screen{display:none}
+.res-hero{background:var(--text);color:var(--bg);padding:4.5rem 2rem 3.5rem;text-align:center}
+.res-hero-lbl{font-size:10px;letter-spacing:.24em;text-transform:uppercase;opacity:.4;margin-bottom:1.25rem}
+.res-hero-ttl{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5.5vw,56px);font-weight:300;margin-bottom:.9rem;line-height:1.1}
+.res-hero-sub{font-size:14px;opacity:.5;max-width:480px;margin:0 auto;font-weight:300;line-height:1.6}
+.results-body{max-width:700px;margin:0 auto;padding:3rem 2rem 5rem}
+
+.fr-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.7rem;margin-bottom:1rem;position:relative;overflow:hidden}
+.fr-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--fc);border-radius:4px 0 0 4px}
+.fr-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;gap:1rem}
+.fr-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;line-height:1.2}
+.fr-pct{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;color:var(--fc);flex-shrink:0;line-height:1}
+.fr-bar-bg{height:5px;background:var(--border);border-radius:3px;margin-bottom:1.1rem;overflow:hidden}
+.fr-bar{height:5px;border-radius:3px;background:var(--fc);transition:width 1.2s ease}
+.fr-level{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--fc);font-weight:500;margin-bottom:.4rem}
+.fr-desc{font-size:13.5px;color:var(--muted);line-height:1.62;font-weight:300;margin-bottom:1rem}
+
+/* strength / growth boxes */
+.fr-boxes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:.25rem}
+.fr-box{border-radius:8px;padding:1rem 1.1rem}
+.fr-box-strength{background:rgba(61,139,111,.07);border:1px solid rgba(61,139,111,.18)}
+.fr-box-growth{background:rgba(123,111,170,.07);border:1px solid rgba(123,111,170,.18)}
+.fr-box-lbl{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.4rem}
+.fr-box-lbl-s{color:#3D8B6F}
+.fr-box-lbl-g{color:#7B6FAA}
+.fr-box-text{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ═══ CTA ═══ */
+.cta-block{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2.5rem 2.25rem;margin-top:2.25rem;text-align:center}
+.cta-congrats{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3.5vw,30px);font-weight:400;line-height:1.38;margin-bottom:1.35rem;color:var(--text)}
+.cta-congrats em{font-style:italic;color:var(--accent)}
+.cta-body{font-size:14.5px;color:var(--muted);line-height:1.78;max-width:520px;margin:0 auto 2rem;text-align:left}
+.cta-body p{margin-bottom:.5rem}
+.cta-body ul{list-style:none;padding:0;margin:.6rem 0 .9rem}
+.cta-body ul li{padding:2px 0 2px 20px;position:relative}
+.cta-body ul li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:12px;top:4px}
+.cta-form{display:flex;flex-direction:column;gap:11px;max-width:420px;margin:0 auto}
+.cta-form input{padding:13px 16px;border:1px solid var(--border);border-radius:var(--radius);font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);outline:none;transition:border-color .2s}
+.cta-form input:focus{border-color:var(--accent);background:var(--surface)}
+.cta-form input::placeholder{color:var(--muted)}
+.cta-form input.err{border-color:#A53A6E}
+.cta-submit{padding:14px;border-radius:var(--radius);border:none;background:var(--accent);color:#fff;font-size:14px;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;transition:opacity .2s;letter-spacing:.02em}
+.cta-submit:hover{opacity:.84}
+.cta-thanks{display:none;padding:1.75rem 0 .75rem}
+.cta-thanks-icon{font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--accent);margin-bottom:.9rem;line-height:1}
+.cta-thanks-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;margin-bottom:.4rem}
+.cta-thanks-sub{font-size:13px;color:var(--muted)}
+.res-actions{display:flex;gap:10px;margin-top:1.75rem;flex-wrap:wrap}
+.act-btn{padding:11px 26px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);cursor:pointer;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--text);transition:all .18s}
+.act-btn:hover{border-color:var(--text)}
+
+.cta-trust{
+  font-size:12px;color:var(--muted);margin-top:1rem;
+  display:flex;align-items:center;justify-content:center;
+  gap:6px;flex-wrap:wrap;line-height:1.5;
+}
+
+@media(max-width:600px){
+  .test-main,.results-body{padding:2rem 1.25rem 5rem}
+  header{padding:.85rem 1.25rem}
+  .scale-wrap{gap:5px}
+  .scale-btn{font-size:13px}
+  .cta-block{padding:2rem 1.25rem}
+  .fr-boxes{grid-template-columns:1fr}
+  .ls-lang-wrap{top:1rem;right:1.25rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════ LANDING ══════════════════════════ -->
+<div class="landing" id="landing">
+
+  <div class="ls-lang-wrap">
+    <select class="ls-lang-select" id="ls-lang" onchange="setLandingLang(this.value)">
+      <option value="uk">🇺🇦 Українська</option>
+      <option value="en">🇬🇧 English</option>
+      <option value="de">🇩🇪 Deutsch</option>
+    </select>
+  </div>
+
+  <div class="ls-author" id="ls-author"></div>
+  <h1 class="ls-title" id="ls-title"></h1>
+  <p class="ls-desc" id="ls-desc"></p>
+  <p class="ls-sub" id="ls-sub"></p>
+  <div class="ls-time">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+    </svg>
+    <span id="ls-time"></span>
+  </div>
+  <button class="ls-start" id="ls-start" onclick="startTest()"></button>
+</div>
+
+<!-- ══════════════════════════ TEST ══════════════════════════ -->
+<div class="test-screen" id="test-screen">
+  <header>
+    <div class="hdr-brand">
+      <strong>Iryna Tykhonova</strong>
+      <span id="hdr-role"></span>
+    </div>
+    <select class="hdr-lang-select" id="hdr-lang" onchange="switchLang(this.value)">
+      <option value="uk">🇺🇦 UA</option>
+      <option value="en">🇬🇧 EN</option>
+      <option value="de">🇩🇪 DE</option>
+    </select>
+  </header>
+  <div class="prog-wrap"><div class="prog-fill" id="prog"></div></div>
+  <div class="test-main">
+    <div class="blk-hdr">
+      <div class="blk-meta" id="blk-meta"></div>
+      <div class="blk-title" id="blk-title"></div>
+    </div>
+    <div id="q-container"></div>
+    <div class="nav-wrap">
+      <button class="nav-btn" id="btn-prev" onclick="changePage(-1)">←</button>
+      <span class="nav-pg" id="nav-pg"></span>
+      <button class="nav-btn primary" id="btn-next" onclick="changePage(1)">→</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ RESULTS ══════════════════════════ -->
+<div class="results-screen" id="results-screen">
+  <header>
+    <div class="hdr-brand">
+      <strong>Iryna Tykhonova</strong>
+      <span id="rhdr-role"></span>
+    </div>
+    <select class="hdr-lang-select" id="rhdr-lang" onchange="switchLang(this.value)">
+      <option value="uk">🇺🇦 UA</option>
+      <option value="en">🇬🇧 EN</option>
+      <option value="de">🇩🇪 DE</option>
+    </select>
+  </header>
+  <div class="res-hero">
+    <div class="res-hero-lbl" id="res-lbl"></div>
+    <div class="res-hero-ttl" id="res-ttl"></div>
+    <div class="res-hero-sub" id="res-sub"></div>
+  </div>
+  <div class="results-body">
+    <div id="factors-out"></div>
+
+    <div class="cta-block">
+      <div class="cta-congrats" id="cta-congrats"></div>
+      <div class="cta-body" id="cta-body"></div>
+      <div class="cta-form" id="cta-form">
+        <input type="text" id="inp-name"/>
+        <input type="email" id="inp-email"/>
+        <button class="cta-submit" id="cta-btn" onclick="submitForm()"></button>
+      </div>
+      <div class="cta-trust" id="cta-trust"></div>
+      <div class="cta-thanks" id="cta-thanks">
+        <div class="cta-thanks-icon">✦</div>
+        <div class="cta-thanks-title" id="thanks-ttl"></div>
+        <div class="cta-thanks-sub" id="thanks-sub"></div>
+      </div>
+    </div>
+
+    <div class="res-actions">
+      <button class="act-btn" id="btn-restart" onclick="restart()"></button>
+      <button class="act-btn" id="btn-glang" onclick="goLand()"></button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   FACTOR MAP  — 50 questions, each assigned to a factor
+   O=0  C=1  E=2  A=3  N=4
+   Pattern per page (5 q's): E,O,N,C,A | O,A,C,N,E | C,N,A,E,O |
+                              N,E,O,A,C | A,C,E,N,O   (×2)
+═══════════════════════════════════════════════════════════════ */
+const FMAP=[
+  2,0,4,1,3,  0,3,1,4,2,  1,4,3,2,0,  4,2,0,3,1,  3,1,2,4,0,
+  2,0,4,1,3,  0,3,1,4,2,  1,4,3,2,0,  4,2,0,3,1,  3,1,2,4,0
+];
+const FCOLORS=['#7B6FAA','#3D8B6F','#C45C3A','#3A6EA5','#A53A6E'];
+
+/* ═══════════════════════════════════════════════════════════════
+   LANG DATA
+═══════════════════════════════════════════════════════════════ */
+const LANG={
+uk:{
+  landing:{
+    author:'Ірина Тихонова · Ментор емоційного інтелекту',
+    title:'Тест<br><em>особистості</em>',
+    desc:'Дізнайся свій справжній профіль особистості за науково обґрунтованою 5-факторною моделлю. Отримай глибоке розуміння своїх сильних сторін і точок зростання.',
+    sub:'Результати допоможуть тобі краще пізнати себе. Зроби наступний крок до більш усвідомленого та щасливого життя.',
+    time:'~7 хвилин · 50 запитань',
+    startBtn:'Почати тест →'
+  },
+  hdrRole:' · Ментор емоційного інтелекту',
+  pgLbl:'Запитання',of:'з',rangeSep:'з',
+  blkTitle:'Запитання про тебе',
+  scaleLow:'Зовсім не про мене',scaleHigh:'Повністю про мене',
+  next:'Далі →',prev:'← Назад',finish:'Отримати результати →',
+  resLbl:'Твій профіль особистості',resTitle:'Результати',
+  high:'Високий рівень',mid:'Середній рівень',low:'Низький рівень',
+  strengthLbl:'Твоя сила',growthLbl:'Потенціал зростання',
+  ctaCongrats:'Я тебе вітаю. <em>Сьогодні ти знаєш про себе трохи більше.</em>',
+  ctaBody:'<p>І якщо ти хочеш зрозуміти:</p><ul><li>яка з твоїх рис може принести тобі успіх</li><li>яку з них можна підкоригувати, щоб життя стало щасливішим</li></ul><p>Залишай свої контактні дані, і я зв\'яжуся з тобою, щоб домовитися про зустріч онлайн.</p>',
+  namePh:"Твоє ім'я",emailPh:'Твій email',submitBtn:"Зв'яжіться зі мною",
+  thanksTitle:"Дякую! Я зв'яжуся з тобою найближчим часом.",
+  thanksSub:'Перевір свою пошту: можливо, вже є лист від мене.',
+  restart:'Пройти ще раз',changeLang:'Змінити мову',
+  trustLine:'🔒 Повна конфіденційність · Без спаму · Відповідь протягом 24 годин',
+  factors:[
+    {
+      name:'Відкритість до досвіду',
+      high:'Ти допитлива, творча й відкрита до нових ідей. Ти шукаєш різноманіття й цінуєш глибину.',
+      mid:'Ти поєднуєш відкритість до нового з практичністю. Обираєш нові ідеї вибірково.',
+      low:'Ти цінуєш конкретику, стабільність і передбачуваність. Практичне мислення важливіше за абстракції.',
+      strengthHigh:'Легко генеруєш нові ідеї, адаптуєшся до змін, вмієш мислити нестандартно. Ти бачиш можливості там, де інші бачать перешкоди.',
+      strengthMid:'Можеш бути і творчою, і практичною залежно від потреби. Це рідкісна комбінація.',
+      strengthLow:'Стабільна, надійна, зосереджена. Ти доводиш справи до кінця там, де інші відволікаються.',
+      growthHigh:'Різноманітність ідей іноді заважає завершувати розпочате. Варто розвивати здатність зупинятися на одному напрямку достатньо довго, щоб побачити результат.',
+      growthMid:'Іноді варто дозволити собі більше творчого ризику. Нові підходи можуть відкрити несподівані можливості.',
+      growthLow:'Опір змінам може обмежувати зростання. Маленькі кроки назустріч новому допоможуть розширити горизонти без стресу.'
+    },
+    {
+      name:'Кропотливість',
+      high:'Ти організована, цілеспрямована й дисциплінована. Доводиш справи до кінця.',
+      mid:'Ти поєднуєш дисципліну зі спонтанністю залежно від контексту.',
+      low:'Ти спонтанна і гнучка. Краще справляєшся в умовах невизначеності.',
+      strengthHigh:'Твоя надійність і послідовність є суперсилою. Якщо ти взялася за справу, люди знають: буде зроблено. Ти будуєш системи, які працюють.',
+      strengthMid:'Знаєш, коли тримати структуру, а коли відпустити. Це ознака зрілості та адаптивності.',
+      strengthLow:'Легко пристосовуєшся до нових обставин, не застрягаєш у правилах. Це перевага в швидко змінюваному середовищі.',
+      growthHigh:'Перфекціонізм і потреба в контролі можуть виснажувати. Важливо навчитися довіряти іншим і приймати «достатньо добре» як достатньо.',
+      growthMid:'Більше структури в ключових областях допоможе досягати великих цілей швидше.',
+      growthLow:'Прокрастинація і непослідовність можуть закривати двері до важливих можливостей. Одна маленька звичка щодня вже є змінами.'
+    },
+    {
+      name:'Екстраверсія',
+      high:'Ти енергійна й товариська. Черпаєш енергію зі спілкування.',
+      mid:'Ти амбіверт: комфортно почуваєшся і в компанії, і наодинці.',
+      low:'Ти інтроверт: цінуєш тишу і глибокі розмови.',
+      strengthHigh:'Природній магнетизм, вміння надихати і вести за собою. Ти легко будуєш стосунки і відкриваєш двері там, де інші навіть не постукають.',
+      strengthMid:'Можеш бути душею компанії або тихою силою залежно від ситуації. Це рідкісна гнучкість.',
+      strengthLow:'Глибина мислення, спостережливість, вміння слухати. Твої слова зазвичай важать більше, бо їх менше.',
+      growthHigh:'Імпульсивність і потреба в постійній стимуляції можуть відволікати від глибини. Паузи і тиша теж є продуктивністю.',
+      growthMid:'Іноді варто навмисно виходити з зони комфорту: в бік більшої відкритості або більшого усамітнення залежно від потреби.',
+      growthLow:'Ізоляція може обмежувати можливості. Невеликі кроки в бік видимості: виступ, пост, знайомство відкривають нові горизонти.'
+    },
+    {
+      name:'Доброзичливість',
+      high:'Ти емпатична й орієнтована на інших. Тобі важливо, щоб людям було добре поруч.',
+      mid:'Поєднуєш щирий інтерес до людей з умінням захищати свої інтереси.',
+      low:'Ти самодостатня й конкурентна. Ставиш власні цілі вище за соціальну гармонію.',
+      strengthHigh:'Люди тягнуться до тебе і довіряють тобі. Ти створюєш безпечний простір і будуєш глибокі стосунки. Це рідкісний дар у лідерстві та коучингу.',
+      strengthMid:'Знаєш, коли піти назустріч, а коли потримати межу. Це і є емоційна зрілість.',
+      strengthLow:'Чесність, пряма комунікація і незалежність: ти кажеш те, що думаєш, і виконуєш те, що говориш.',
+      growthHigh:'Постійне жертвування собою виснажує і може породжувати образи. Турбота про себе є не егоїзмом, а умовою стабільної допомоги іншим.',
+      growthMid:'Іноді варто дозволити собі бути більш прямою. Чітке «ні» поважають більше, ніж розмите «може».',
+      growthLow:'Жорсткість у стосунках може закривати двері до партнерства та підтримки. Емпатія є не слабкістю, а стратегічною перевагою.'
+    },
+    {
+      name:'Емоційна реактивність',
+      high:'Ти гостро переживаєш стрес і негативні емоції. Твоя чутливість є одночасно і силою, і викликом.',
+      mid:'Відчуваєш стрес у складних ситуаціях, але відносно швидко стабілізуєшся.',
+      low:'Ти емоційно стабільна, рідко тривожишся і добре справляєшся зі стресом.',
+      strengthHigh:'Ти тонко відчуваєш людей і ситуації, бачиш те, що інші пропускають. Ця чутливість є основою емпатії, творчості та глибокого розуміння.',
+      strengthMid:'Ти достатньо чутлива, щоб зчитувати ситуацію, і достатньо стабільна, щоб діяти. Хороший баланс для лідерства.',
+      strengthLow:'Зберігаєш ясність голови в кризових ситуаціях. Люди відчувають твою стабільність і тягнуться до неї в моменти невизначеності.',
+      growthHigh:'Внутрішній шум може заважати приймати рішення і бачити реальність такою, якою вона є. Регулярні практики заземлення є ключем до стійкості.',
+      growthMid:'Є ситуації, де емоційний відгук запізнюється або надто інтенсивний. Усвідомленість допоможе тонше калібрувати реакції.',
+      growthLow:'Низька чутливість до власних сигналів може призводити до того, що ти помічаєш проблему занадто пізно. Регулярна рефлексія є твоїм інструментом профілактики.'
+    }
+  ],
+  qs:[
+    // page 1 — E O N C A
+    'Мені легко розпочати розмову з незнайомою людиною',
+    'Мені подобається пробувати речі, яких я ніколи раніше не робила',
+    'Іноді мій настрій змінюється без очевидної причини',
+    'Я зазвичай дотримуюся плану, навіть якщо виникають відволікання',
+    'Мені важливо, щоб люди в моїй присутності почувалися добре',
+    // page 2 — O A C N E
+    'Мені цікаво зустрічати людей з різними поглядами та переконаннями',
+    'Я часто ставлю потреби інших вище за власні',
+    'У мене вдома кожна річ має своє місце',
+    'Мені часом важко прийти до себе після емоційно важкого дня',
+    'Я відчуваю себе в своїй тарілці в галасливих та людних місцях',
+    // page 3 — C N A E O
+    'Я майже завжди завершую те, що починаю',
+    'Я часто уявляю, що може піти не так',
+    'Я довіряю людям і вважаю, що більшість із них добрі',
+    'Мені зазвичай комфортно бути на очах у публіки',
+    'Мені подобається розмірковувати над складними або філософськими питаннями',
+    // page 4 — N E O A C
+    'Я нервово реагую на різку критику в мою сторону',
+    'Я отримую задоволення від активного спілкування з великою кількістю людей',
+    'У мене дуже розвинена уява',
+    'Я схильна жертвувати своїм часом заради інших',
+    'Я ретельно обдумую рішення перед тим, як діяти',
+    // page 5 — A C E N O
+    'Мені легко співчувати людям, навіть якщо я не розділяю їхню точку зору',
+    'Я дисциплінована і мені легко контролювати свої імпульси',
+    'Я рідко замислююся перед тим, як щось сказати: просто кажу що думаю',
+    'Бувають дні, коли мені емоційно так боляче, що це відчувається фізично',
+    'Мені легко захоплюватися новими ідеями та концепціями',
+    // page 6 — E O N C A
+    'Я заряджаю людей навколо себе своєю енергією',
+    'Різноманітність досвіду для мене важливіша, ніж стабільна рутина',
+    'Я часто відчуваю тривогу або напруження',
+    'Мені подобається, коли все йде за розкладом і є чіткий порядок',
+    'Я скромна людина і уникаю хвастощів',
+    // page 7 — O A C N E
+    'Я цікавлюся різними видами мистецтва, музики або культури',
+    'Я намагаюся передбачити потреби людей у своєму оточенні',
+    'Я пунктуальна і ціную свій та чужий час',
+    'Я вразлива людина і мене легко образити',
+    'Мені комфортно й у великих компаніях, і в камерному колі',
+    // page 8 — C N A E O
+    'Для мене важливо виконати завдання добре з першого разу',
+    'Я рідко почуваюся у повній безпеці',
+    'Мені приємно знати, що мені вдячні',
+    'Я швидко думаю і часто говорю вголос, поки розмірковую',
+    'Я люблю порефлексувати над собою та своїм внутрішнім світом',
+    // page 9 — N E O A C
+    'Я часто повертаюся думками до слів, які мене зачепили',
+    'Мені подобається бути в центрі уваги',
+    'Я швидко схоплюю складні концепції та ідеї',
+    'Я терпляча і рідко злюся на інших',
+    'Я відповідальна людина, на яку можна покластися',
+    // page 10 — A C E N O
+    'Мені складно виразити незгоду, якщо це може когось скривдити',
+    'Мене дратує безлад і неохайність',
+    'Я люблю великі збори, вечірки та активні заходи',
+    'Мій настрій часто змінюється протягом одного дня',
+    'Мені цікаво, як улаштований внутрішній світ людини'
+  ]
+},
+
+en:{
+  landing:{
+    author:'Iryna Tykhonova · Emotional Intelligence Mentor',
+    title:'Personality<br><em>Test</em>',
+    desc:'Discover your true personality profile through a scientifically validated 5-factor model. Gain deep insight into your strengths and areas for growth.',
+    sub:'The results will help you understand yourself better and take the next step toward a more conscious and fulfilling life.',
+    time:'~7 minutes · 50 questions',
+    startBtn:'Start the test →'
+  },
+  hdrRole:' · Emotional Intelligence Mentor',
+  pgLbl:'Questions',of:'of',rangeSep:'to',
+  blkTitle:'Questions about you',
+  scaleLow:'Not at all like me',scaleHigh:'Completely like me',
+  next:'Next →',prev:'← Back',finish:'See my results →',
+  resLbl:'Your personality profile',resTitle:'Results',
+  high:'High',mid:'Moderate',low:'Low',
+  strengthLbl:'Your strength',growthLbl:'Growth potential',
+  ctaCongrats:'Congratulations. <em>Today you know yourself a little better.</em>',
+  ctaBody:'<p>If you want to understand:</p><ul><li>which of your traits can bring you success</li><li>which one could be adjusted to make life happier</li></ul><p>Leave your contact details and I will reach out to schedule an online session.</p>',
+  namePh:'Your name',emailPh:'Your email',submitBtn:'Contact me',
+  thanksTitle:'Thank you! I will be in touch soon.',
+  thanksSub:'Check your inbox: a message from me may be on its way.',
+  restart:'Take again',changeLang:'Change language',
+  trustLine:'🔒 100% confidential · No spam, ever · Response within 24 hours',
+  factors:[
+    {
+      name:'Openness to Experience',
+      high:'You are curious, creative and open to new ideas. You seek variety and value depth.',
+      mid:'You balance openness with practicality, selectively embracing new ideas.',
+      low:'You value concreteness, stability and predictability. Practical thinking takes priority.',
+      strengthHigh:'You generate ideas easily, adapt to change, and think outside the box. You see opportunity where others see obstacles.',
+      strengthMid:'You can be both creative and practical as needed. A rare and powerful combination.',
+      strengthLow:'Stable, reliable, focused. You finish what others abandon when distracted.',
+      growthHigh:'A flood of ideas can make it hard to complete things. Developing the ability to stay with one direction long enough to see results is your growth edge.',
+      growthMid:'Sometimes allowing yourself more creative risk can open unexpected doors.',
+      growthLow:'Resistance to change can limit growth. Small steps toward novelty will expand your horizons without overwhelming you.'
+    },
+    {
+      name:'Conscientiousness',
+      high:'You are organised, goal-oriented and disciplined. You see things through.',
+      mid:'You balance discipline with spontaneity depending on context.',
+      low:'You are spontaneous and flexible. You handle uncertainty better than rigid structures.',
+      strengthHigh:'Your reliability and consistency are a superpower. People know: if you committed, it will get done. You build systems that work.',
+      strengthMid:'You know when to hold structure and when to let go. A sign of maturity and adaptability.',
+      strengthLow:'You adapt quickly to new circumstances and do not get stuck in rules. An advantage in fast-changing environments.',
+      growthHigh:'Perfectionism and the need for control can be exhausting. Learning to trust others and embrace "good enough" is key.',
+      growthMid:'More structure in key areas will help you reach important goals faster.',
+      growthLow:'Procrastination and inconsistency can close doors to important opportunities. One small daily habit is already change.'
+    },
+    {
+      name:'Extraversion',
+      high:'You are energetic and sociable. You draw energy from interaction.',
+      mid:'You are an ambivert, comfortable both in groups and alone.',
+      low:'You are introverted: you value quiet and deep conversation.',
+      strengthHigh:'Natural magnetism, the ability to inspire and lead. You build relationships and open doors where others would not even knock.',
+      strengthMid:'You can be the life of the party or the quiet force depending on what the situation needs. Rare flexibility.',
+      strengthLow:'Depth of thought, keen observation, the ability to truly listen. Your words carry more weight because there are fewer of them.',
+      growthHigh:'Impulsivity and the need for constant stimulation can pull you away from depth. Pauses and silence are also productive.',
+      growthMid:'Sometimes intentionally stepping outside your comfort zone, toward more openness or more solitude, serves you well.',
+      growthLow:'Isolation can limit opportunity. Small steps toward visibility, such as a talk, a post or a new connection, open new horizons.'
+    },
+    {
+      name:'Agreeableness',
+      high:'You are empathetic and other-oriented. It matters to you that people feel good around you.',
+      mid:'You balance genuine interest in people with protecting your own interests.',
+      low:'You are self-sufficient and competitive. Your own goals come before social harmony.',
+      strengthHigh:'People gravitate toward you and trust you. You create safe spaces and build deep relationships. A rare gift in leadership and coaching.',
+      strengthMid:'You know when to accommodate and when to hold your boundary. That is emotional maturity.',
+      strengthLow:'Honesty, direct communication and independence: you say what you mean and do what you say.',
+      growthHigh:'Constantly sacrificing yourself is exhausting and can breed resentment. Self-care is not selfishness. It is the condition for sustainable giving.',
+      growthMid:'Sometimes allowing yourself to be more direct pays off. A clear no is respected more than a vague maybe.',
+      growthLow:'Rigidity in relationships can close doors to partnership and support. Empathy is not weakness. It is a strategic advantage.'
+    },
+    {
+      name:'Emotional Reactivity',
+      high:'You experience stress and negative emotions intensely. Your sensitivity is both a strength and a challenge.',
+      mid:'You feel stress in difficult situations but stabilise relatively quickly.',
+      low:'You are emotionally stable, rarely anxious and handle stress well.',
+      strengthHigh:'You sense people and situations with fine precision, catching what others miss. This sensitivity is the foundation of empathy, creativity and deep understanding.',
+      strengthMid:'You are sensitive enough to read the room and stable enough to act. A good balance for leadership.',
+      strengthLow:'You maintain clarity under pressure. People feel your steadiness and are drawn to it in moments of uncertainty.',
+      growthHigh:'Internal noise can cloud decision-making and distort perception of reality. Regular grounding practices are the key to resilience.',
+      growthMid:'In some situations your emotional response may be delayed or more intense than helpful. Mindfulness will help you calibrate more precisely.',
+      growthLow:'Low sensitivity to your own signals can mean you notice problems too late. Regular reflection is your preventive tool.'
+    }
+  ],
+  qs:[
+    'I find it easy to start a conversation with someone I do not know',
+    'I enjoy trying things I have never done before',
+    'My mood sometimes shifts without an obvious reason',
+    'I usually stick to my plan even when distractions arise',
+    'It matters to me that the people around me feel comfortable',
+    'I am interested in meeting people with different views and beliefs',
+    'I often put other people\'s needs before my own',
+    'Everything in my home has its proper place',
+    'I sometimes find it hard to recover after an emotionally heavy day',
+    'I feel at ease in noisy and crowded places',
+    'I almost always finish what I start',
+    'I often imagine what could go wrong',
+    'I trust people and believe most of them are good',
+    'Being in the spotlight is usually comfortable for me',
+    'I enjoy thinking about complex or philosophical questions',
+    'I react nervously to sharp criticism directed at me',
+    'I enjoy lively interaction with many people',
+    'I have a very vivid imagination',
+    'I tend to sacrifice my time for others',
+    'I think decisions through carefully before acting',
+    'I easily empathise with people even when I do not share their view',
+    'I am disciplined and find it easy to control my impulses',
+    'I rarely think before speaking. I just say what I think',
+    'There are days when emotional pain feels almost physical',
+    'I am easily captivated by new ideas and concepts',
+    'I energise the people around me',
+    'A variety of experiences matters more to me than a stable routine',
+    'I often feel anxious or tense',
+    'I like it when everything follows a schedule and there is clear order',
+    'I am modest and avoid boasting',
+    'I am interested in various forms of art, music or culture',
+    'I try to anticipate the needs of people around me',
+    'I am punctual and value both my own and others\' time',
+    'I am a sensitive person and easy to hurt',
+    'I feel comfortable both in large groups and in close-knit circles',
+    'It matters to me to do things right the first time',
+    'I rarely feel completely safe',
+    'I appreciate knowing that others are grateful to me',
+    'I think quickly and often speak aloud while reasoning',
+    'I enjoy reflecting on myself and my inner world',
+    'I often replay things other people said that bothered me',
+    'I enjoy being the centre of attention',
+    'I grasp complex concepts and ideas quickly',
+    'I am patient and rarely get angry at others',
+    'I am a reliable person others can count on',
+    'I find it hard to express disagreement if it might hurt someone',
+    'Disorder and messiness irritate me strongly',
+    'I love big gatherings, parties and lively events',
+    'My mood shifts frequently throughout the day',
+    'I am curious about how the inner world of a person works'
+  ]
+},
+
+de:{
+  landing:{
+    author:'Iryna Tykhonova · Mentorin für emotionale Intelligenz',
+    title:'Persönlichkeits-<br><em>test</em>',
+    desc:'Entdecke dein wahres Persönlichkeitsprofil mit dem wissenschaftlich fundierten 5-Faktoren-Modell. Gewinne tiefe Einblicke in deine Stärken und Wachstumsbereiche.',
+    sub:'Die Ergebnisse helfen dir, dich selbst besser zu verstehen und den nächsten Schritt zu einem bewussteren und glücklicheren Leben zu gehen.',
+    time:'~7 Minuten · 50 Fragen',
+    startBtn:'Test starten →'
+  },
+  hdrRole:' · Mentorin für emotionale Intelligenz',
+  pgLbl:'Fragen',of:'von',rangeSep:'bis',
+  blkTitle:'Fragen über dich',
+  scaleLow:'Trifft gar nicht zu',scaleHigh:'Trifft völlig zu',
+  next:'Weiter →',prev:'← Zurück',finish:'Ergebnisse anzeigen →',
+  resLbl:'Dein Persönlichkeitsprofil',resTitle:'Ergebnisse',
+  high:'Hoch',mid:'Mittel',low:'Niedrig',
+  strengthLbl:'Deine Stärke',growthLbl:'Wachstumspotenzial',
+  ctaCongrats:'Herzlichen Glückwunsch. <em>Heute kennst du dich ein wenig besser.</em>',
+  ctaBody:'<p>Wenn du verstehen möchtest:</p><ul><li>welche deiner Eigenschaften dir Erfolg bringen kann</li><li>welche angepasst werden könnte, damit das Leben glücklicher wird</li></ul><p>Hinterlasse deine Kontaktdaten und ich melde mich, um ein Online-Gespräch zu vereinbaren.</p>',
+  namePh:'Dein Name',emailPh:'Deine E-Mail',submitBtn:'Kontaktiere mich',
+  thanksTitle:'Danke! Ich melde mich bald bei dir.',
+  thanksSub:'Bitte prüfe deinen Posteingang.',
+  restart:'Nochmals testen',changeLang:'Sprache ändern',
+  trustLine:'🔒 100% vertraulich · Kein Spam · Antwort innerhalb von 24 Stunden',
+  factors:[
+    {
+      name:'Offenheit für Erfahrungen',
+      high:'Du bist neugierig, kreativ und offen für neue Ideen. Du suchst Abwechslung und schätzt Tiefe.',
+      mid:'Du verbindest Offenheit mit Pragmatismus und nimmst neue Ideen selektiv auf.',
+      low:'Du schätzt Konkretheit, Stabilität und Vorhersehbarkeit. Praktisches Denken hat Vorrang.',
+      strengthHigh:'Du generierst Ideen leicht, passt dich an Veränderungen an und denkst außerhalb der Box. Du siehst Chancen, wo andere Hindernisse sehen.',
+      strengthMid:'Du kannst sowohl kreativ als auch praktisch sein, je nach Bedarf. Eine seltene und kraftvolle Kombination.',
+      strengthLow:'Stabil, zuverlässig, fokussiert. Du vollendest, was andere aufgeben, wenn sie abgelenkt werden.',
+      growthHigh:'Eine Flut von Ideen kann es schwer machen, Dinge abzuschließen. Entwickle die Fähigkeit, lang genug bei einer Richtung zu bleiben, um Ergebnisse zu sehen.',
+      growthMid:'Manchmal kann mehr kreatives Risiko unerwartete Türen öffnen.',
+      growthLow:'Widerstand gegen Veränderungen kann das Wachstum begrenzen. Kleine Schritte in Richtung Neuem erweitern deinen Horizont, ohne dich zu überfordern.'
+    },
+    {
+      name:'Gewissenhaftigkeit',
+      high:'Du bist organisiert, zielorientiert und diszipliniert. Du führst Dinge zu Ende.',
+      mid:'Du verbindest Disziplin mit Spontaneität, je nach Kontext.',
+      low:'Du bist spontan und flexibel. Du kommst in Unsicherheit besser zurecht als in starren Strukturen.',
+      strengthHigh:'Deine Zuverlässigkeit und Konsequenz sind eine Superkraft. Menschen wissen: Wenn du es übernommen hast, wird es erledigt. Du baust Systeme, die funktionieren.',
+      strengthMid:'Du weißt, wann du Struktur halten und wann du loslassen solltest. Ein Zeichen von Reife und Anpassungsfähigkeit.',
+      strengthLow:'Du passt dich schnell an neue Umstände an und steckst nicht in Regeln fest. Ein Vorteil in sich schnell verändernden Umgebungen.',
+      growthHigh:'Perfektionismus und das Bedürfnis nach Kontrolle können erschöpfend sein. Anderen zu vertrauen und "gut genug" zu akzeptieren ist der Schlüssel.',
+      growthMid:'Mehr Struktur in wichtigen Bereichen hilft dir, wichtige Ziele schneller zu erreichen.',
+      growthLow:'Prokrastination und Inkonsistenz können wichtige Türen schließen. Eine kleine tägliche Gewohnheit ist bereits Veränderung.'
+    },
+    {
+      name:'Extraversion',
+      high:'Du bist energisch und gesellig. Du schöpfst Energie aus dem Austausch mit anderen.',
+      mid:'Du bist ein Ambivert, wohl in Gruppen als auch allein.',
+      low:'Du bist introvertiert: du schätzt Ruhe und tiefe Gespräche.',
+      strengthHigh:'Natürlicher Magnetismus, die Fähigkeit zu inspirieren und zu führen. Du baust Beziehungen auf und öffnest Türen, wo andere nicht einmal klopfen würden.',
+      strengthMid:'Du kannst je nach Situation "die Seele der Gesellschaft" oder die "stille Kraft" sein. Seltene Flexibilität.',
+      strengthLow:'Denktiefe, scharfe Beobachtungsgabe, echtes Zuhören. Deine Worte tragen mehr Gewicht, weil es weniger davon gibt.',
+      growthHigh:'Impulsivität und der Wunsch nach ständiger Stimulation können dich von der Tiefe entfernen. Pausen und Stille sind auch Produktivität.',
+      growthMid:'Manchmal ist es sinnvoll, bewusst aus der Komfortzone zu treten: in Richtung mehr Offenheit oder mehr Einsamkeit.',
+      growthLow:'Isolation kann Chancen begrenzen. Kleine Schritte in Richtung Sichtbarkeit, wie ein Vortrag, ein Beitrag oder eine neue Bekanntschaft, öffnen neue Horizonte.'
+    },
+    {
+      name:'Verträglichkeit',
+      high:'Du bist einfühlsam und anderen gegenüber orientiert. Es ist dir wichtig, dass Menschen sich in deiner Nähe wohlfühlen.',
+      mid:'Du verbindest echtes Interesse an Menschen mit der Fähigkeit, deine Interessen zu schützen.',
+      low:'Du bist selbstgenügsam und wettbewerbsorientiert. Eigene Ziele haben Vorrang vor sozialer Harmonie.',
+      strengthHigh:'Menschen gravitieren zu dir und vertrauen dir. Du schaffst sichere Räume und baust tiefe Beziehungen auf. Eine seltene Gabe in Führung und Coaching.',
+      strengthMid:'Du weißt, wann du entgegenkommst und wann du deine Grenze hältst. Das ist emotionale Reife.',
+      strengthLow:'Ehrlichkeit, direkte Kommunikation und Unabhängigkeit: du sagst, was du meinst, und tust, was du sagst.',
+      growthHigh:'Sich ständig aufzuopfern ist erschöpfend und kann Groll erzeugen. Selbstfürsorge ist kein Egoismus. Sie ist die Bedingung für nachhaltige Unterstützung anderer.',
+      growthMid:'Manchmal zahlt es sich aus, direkter zu sein. Ein klares Nein wird mehr respektiert als ein vages Vielleicht.',
+      growthLow:'Starrheit in Beziehungen kann Türen zu Partnerschaft und Unterstützung schließen. Empathie ist keine Schwäche. Sie ist ein strategischer Vorteil.'
+    },
+    {
+      name:'Emotionale Reaktivität',
+      high:'Du erlebst Stress und negative Emotionen intensiv. Deine Sensibilität ist zugleich Stärke und Herausforderung.',
+      mid:'Du spürst Stress in schwierigen Situationen, stabilisierst dich aber relativ schnell.',
+      low:'Du bist emotional stabil, selten ängstlich und gehst gut mit Stress um.',
+      strengthHigh:'Du spürst Menschen und Situationen mit feiner Präzision und erkennst, was andere übersehen. Diese Sensibilität ist die Grundlage von Empathie, Kreativität und tiefem Verständnis.',
+      strengthMid:'Du bist sensibel genug, um die Stimmung zu lesen, und stabil genug, um zu handeln. Eine gute Balance für Führung.',
+      strengthLow:'Du bewahrst in Krisensituationen einen klaren Kopf. Menschen spüren deine Stabilität und werden davon in Momenten der Unsicherheit angezogen.',
+      growthHigh:'Inneres Rauschen kann die Entscheidungsfindung trüben und die Wahrnehmung der Realität verzerren. Regelmäßige Erdungspraktiken sind der Schlüssel zur Resilienz.',
+      growthMid:'In manchen Situationen kann deine emotionale Reaktion verzögert oder intensiver sein als hilfreich. Achtsamkeit hilft dir, präziser zu kalibrieren.',
+      growthLow:'Geringe Sensibilität für eigene Signale kann bedeuten, dass du Probleme zu spät bemerkst. Regelmäßige Reflexion ist dein Präventionsinstrument.'
+    }
+  ],
+  qs:[
+    'Es fällt mir leicht, ein Gespräch mit jemandem zu beginnen, den ich nicht kenne',
+    'Ich probiere gerne Dinge aus, die ich noch nie gemacht habe',
+    'Meine Stimmung ändert sich manchmal ohne offensichtlichen Grund',
+    'Ich halte normalerweise an meinem Plan fest, auch wenn Ablenkungen auftreten',
+    'Es ist mir wichtig, dass sich die Menschen um mich wohlfühlen',
+    'Ich bin daran interessiert, Menschen mit unterschiedlichen Ansichten kennenzulernen',
+    'Ich stelle oft die Bedürfnisse anderer über meine eigenen',
+    'Bei mir zu Hause hat alles seinen festen Platz',
+    'Ich finde es manchmal schwer, mich nach einem emotional belastenden Tag zu erholen',
+    'Ich fühle mich an lauten und belebten Orten wohl',
+    'Ich bringe fast immer zu Ende, was ich anfange',
+    'Ich stelle mir oft vor, was schiefgehen könnte',
+    'Ich vertraue Menschen und glaube, dass die meisten von ihnen gut sind',
+    'Im Mittelpunkt der Aufmerksamkeit zu stehen ist für mich meist angenehm',
+    'Ich denke gerne über komplexe oder philosophische Fragen nach',
+    'Ich reagiere nervös auf scharfe Kritik an mir',
+    'Ich genieße lebhaften Austausch mit vielen Menschen',
+    'Ich habe eine sehr lebhafte Vorstellungskraft',
+    'Ich opfere oft meine Zeit für andere',
+    'Ich überlege Entscheidungen sorgfältig, bevor ich handele',
+    'Ich kann leicht Mitgefühl zeigen, auch wenn ich eine andere Meinung habe',
+    'Ich bin diszipliniert und finde es leicht, meine Impulse zu kontrollieren',
+    'Ich denke selten nach, bevor ich spreche. Ich sage einfach, was ich denke',
+    'Es gibt Tage, an denen der emotionale Schmerz sich fast körperlich anfühlt',
+    'Ich begeistere mich leicht für neue Ideen und Konzepte',
+    'Ich gebe den Menschen um mich herum Energie',
+    'Abwechslungsreiche Erfahrungen sind mir wichtiger als eine stabile Routine',
+    'Ich fühle mich oft ängstlich oder angespannt',
+    'Ich mag es, wenn alles nach Plan läuft und es klare Ordnung gibt',
+    'Ich bin bescheiden und prahle nicht gerne',
+    'Ich interessiere mich für verschiedene Kunstformen, Musik oder Kulturen',
+    'Ich versuche, die Bedürfnisse der Menschen um mich herum vorauszusehen',
+    'Ich bin pünktlich und schätze die Zeit anderer',
+    'Ich bin eine sensible Person und leicht zu verletzen',
+    'Ich fühle mich sowohl in großen Gruppen als auch in kleinen Kreisen wohl',
+    'Es ist mir wichtig, Dinge beim ersten Mal richtig zu machen',
+    'Ich fühle mich selten völlig sicher',
+    'Es ist mir angenehm zu wissen, dass andere mir dankbar sind',
+    'Ich denke schnell und spreche oft laut, während ich überlege',
+    'Ich reflektiere gerne über mich selbst und meine innere Welt',
+    'Ich denke oft an Dinge zurück, die andere gesagt haben und mich beschäftigt haben',
+    'Ich stehe gerne im Mittelpunkt der Aufmerksamkeit',
+    'Ich erfasse komplexe Konzepte und Ideen schnell',
+    'Ich bin geduldig und werde selten wütend auf andere',
+    'Ich bin eine zuverlässige Person, auf die man sich verlassen kann',
+    'Es fällt mir schwer, Meinungsverschiedenheiten auszudrücken, wenn es jemanden verletzen könnte',
+    'Unordnung und Schlampigkeit stören mich sehr',
+    'Ich liebe große Veranstaltungen, Partys und lebhafte Treffen',
+    'Meine Stimmung wechselt im Laufe eines Tages häufig',
+    'Ich bin neugierig darauf, wie die innere Welt eines Menschen funktioniert'
+  ]
+}
+};/* end LANG */
+
+/* ═══════════════════════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════════════════════ */
+let lang='uk';
+let page=0;
+let answers=new Array(50).fill(null);
+const TOTAL_PAGES=10,PER_PAGE=5;
+
+/* ═══════════════════════════════════════════════════════════════
+   LANDING
+═══════════════════════════════════════════════════════════════ */
+function setLandingLang(l){
+  lang=l;
+  const d=LANG[l].landing;
+  document.getElementById('ls-author').textContent=d.author;
+  document.getElementById('ls-title').innerHTML=d.title;
+  document.getElementById('ls-desc').textContent=d.desc;
+  document.getElementById('ls-sub').textContent=d.sub;
+  document.getElementById('ls-time').innerHTML=
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'+d.time;
+  document.getElementById('ls-start').textContent=d.startBtn;
+  document.getElementById('ls-lang').value=l;
+}
+
+function startTest(){
+  document.getElementById('landing').style.display='none';
+  document.getElementById('test-screen').style.display='block';
+  syncSelects('hdr-lang');
+  applyHdrRole();
+  renderPage();
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   LANG SWITCH (during test or results)
+═══════════════════════════════════════════════════════════════ */
+function switchLang(l){
+  lang=l;
+  syncSelects('hdr-lang','rhdr-lang');
+  applyHdrRole();
+  if(document.getElementById('results-screen').style.display==='block'){
+    showResults();
+  } else {
+    renderPage();
+  }
+}
+
+function syncSelects(){
+  ['hdr-lang','rhdr-lang'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.value=lang;
+  });
+}
+
+function applyHdrRole(){
+  const r=LANG[lang].hdrRole;
+  ['hdr-role','rhdr-role'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=r;});
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RENDER PAGE
+═══════════════════════════════════════════════════════════════ */
+function renderPage(){
+  const L=LANG[lang];
+  const startQ=page*PER_PAGE;
+  document.getElementById('prog').style.width=(page/TOTAL_PAGES*100)+'%';
+  document.getElementById('blk-meta').textContent=L.pgLbl+' '+(startQ+1)+' '+L.rangeSep+' '+(startQ+PER_PAGE)+' '+L.of+' 50';
+  document.getElementById('blk-title').textContent=L.blkTitle;
+  document.getElementById('nav-pg').textContent=(page+1)+' / '+TOTAL_PAGES;
+
+  const cont=document.getElementById('q-container');
+  cont.innerHTML='';
+
+  for(let i=0;i<PER_PAGE;i++){
+    const qi=startQ+i;
+    const card=document.createElement('div');
+    card.className='q-card'+(answers[qi]!==null?' answered':'');
+    card.innerHTML=`
+      <div class="q-num">${qi+1}</div>
+      <div class="q-text">${L.qs[qi]}</div>
+      <div class="scale-wrap" id="sw-${qi}"></div>
+      <div class="scale-labels"><span>${L.scaleLow}</span><span>${L.scaleHigh}</span></div>`;
+    cont.appendChild(card);
+
+    const sw=document.getElementById('sw-'+qi);
+    for(let v=1;v<=5;v++){
+      const btn=document.createElement('button');
+      btn.className='scale-btn'+(answers[qi]===v?' sel':'');
+      btn.textContent=v;
+      btn.onclick=(function(qidx,val,c){
+        return function(){
+          answers[qidx]=val;
+          c.classList.add('answered');
+          document.querySelectorAll('#sw-'+qidx+' .scale-btn').forEach((b,idx)=>b.classList.toggle('sel',idx+1===val));
+          checkNext();
+        };
+      })(qi,v,card);
+      sw.appendChild(btn);
+    }
+  }
+  document.getElementById('btn-prev').disabled=page===0;
+  checkNext();
+}
+
+function checkNext(){
+  const startQ=page*PER_PAGE;
+  let all=true;
+  for(let i=0;i<PER_PAGE;i++){if(answers[startQ+i]===null){all=false;break;}}
+  const L=LANG[lang];
+  const isLast=page===TOTAL_PAGES-1;
+  const btn=document.getElementById('btn-next');
+  btn.disabled=!all;
+  btn.textContent=isLast?L.finish:L.next;
+  document.getElementById('btn-prev').textContent=L.prev;
+}
+
+function changePage(dir){
+  if(dir===1&&page===TOTAL_PAGES-1){showResults();return;}
+  page=Math.max(0,Math.min(page+dir,TOTAL_PAGES-1));
+  renderPage();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SCORING
+═══════════════════════════════════════════════════════════════ */
+function calcScores(){
+  const sums=[0,0,0,0,0],cnts=[0,0,0,0,0];
+  for(let i=0;i<50;i++){const f=FMAP[i];sums[f]+=(answers[i]||3);cnts[f]++;}
+  return sums.map((s,i)=>Math.round((s/(cnts[i]*5))*100));
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESULTS
+═══════════════════════════════════════════════════════════════ */
+function showResults(){
+  document.getElementById('test-screen').style.display='none';
+  document.getElementById('results-screen').style.display='block';
+
+  const L=LANG[lang];
+  const scores=calcScores();
+  const maxFi=scores.indexOf(Math.max(...scores));
+  const minFi=scores.indexOf(Math.min(...scores));
+
+  document.getElementById('res-lbl').textContent=L.resLbl;
+  document.getElementById('res-ttl').textContent=L.resTitle;
+  document.getElementById('res-sub').textContent=
+    L.factors[maxFi].name+': '+scores[maxFi]+'% · '+L.factors[minFi].name+': '+scores[minFi]+'%';
+
+  const out=document.getElementById('factors-out');
+  out.innerHTML='';
+
+  scores.forEach((pct,fi)=>{
+    const lf=L.factors[fi];
+    let level,desc,strength,growth;
+    if(pct>=65){level=L.high;desc=lf.high;strength=lf.strengthHigh;growth=lf.growthHigh;}
+    else if(pct>=40){level=L.mid;desc=lf.mid;strength=lf.strengthMid;growth=lf.growthMid;}
+    else{level=L.low;desc=lf.low;strength=lf.strengthLow;growth=lf.growthLow;}
+
+    const card=document.createElement('div');
+    card.className='fr-card';
+    card.style.setProperty('--fc',FCOLORS[fi]);
+    card.innerHTML=`
+      <div class="fr-top">
+        <div class="fr-name">${lf.name}</div>
+        <div class="fr-pct">${pct}%</div>
+      </div>
+      <div class="fr-bar-bg"><div class="fr-bar" style="width:0%;background:${FCOLORS[fi]}" data-w="${pct}"></div></div>
+      <div class="fr-level">${level}</div>
+      <div class="fr-desc">${desc}</div>
+      <div class="fr-boxes">
+        <div class="fr-box fr-box-strength">
+          <div class="fr-box-lbl fr-box-lbl-s">✦ ${L.strengthLbl}</div>
+          <div class="fr-box-text">${strength}</div>
+        </div>
+        <div class="fr-box fr-box-growth">
+          <div class="fr-box-lbl fr-box-lbl-g">◈ ${L.growthLbl}</div>
+          <div class="fr-box-text">${growth}</div>
+        </div>
+      </div>`;
+    out.appendChild(card);
+  });
+
+  // CTA
+  document.getElementById('cta-congrats').innerHTML=L.ctaCongrats;
+  document.getElementById('cta-body').innerHTML=L.ctaBody;
+  document.getElementById('inp-name').placeholder=L.namePh;
+  document.getElementById('inp-email').placeholder=L.emailPh;
+  document.getElementById('cta-btn').textContent=L.submitBtn;
+  document.getElementById('cta-form').style.display='flex';
+  document.getElementById('cta-thanks').style.display='none';
+  ['inp-name','inp-email'].forEach(id=>document.getElementById(id).classList.remove('err'));
+  document.getElementById('cta-trust').textContent=L.trustLine;
+  document.getElementById('btn-restart').textContent=L.restart;
+  document.getElementById('btn-glang').textContent=L.changeLang;
+  syncSelects();
+
+  setTimeout(()=>{
+    document.querySelectorAll('.fr-bar').forEach(b=>{b.style.width=b.dataset.w+'%';});
+  },120);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function submitForm(){
+  const nEl=document.getElementById('inp-name');
+  const eEl=document.getElementById('inp-email');
+  const n=nEl.value.trim(),e=eEl.value.trim();
+  const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+  nEl.classList.toggle('err',!n);
+  eEl.classList.toggle('err',!ok);
+  if(!n||!ok)return;
+  const L=LANG[lang];
+  document.getElementById('cta-form').style.display='none';
+  document.getElementById('thanks-ttl').textContent=L.thanksTitle;
+  document.getElementById('thanks-sub').textContent=L.thanksSub;
+  document.getElementById('cta-thanks').style.display='block';
+}
+
+function restart(){
+  answers=new Array(50).fill(null);page=0;
+  document.getElementById('results-screen').style.display='none';
+  document.getElementById('test-screen').style.display='block';
+  syncSelects();renderPage();
+}
+
+function goLand(){
+  document.getElementById('results-screen').style.display='none';
+  document.getElementById('test-screen').style.display='none';
+  document.getElementById('landing').style.display='flex';
+}
+
+/* init landing */
+setLandingLang('uk');
+</script>
+</body>
+</html>
